@@ -13,7 +13,11 @@ FOLDER_HASIL = 'data/hasil_varian'
 
 def muat_bersih(fitur=None):
     df = pd.read_csv(BERKAS_BERSIH)
-    df = df.select_dtypes(include='number')
+    df = df.select_dtypes(include=['number', 'bool'])
+    # Kolom boolean (Has_SSD, Has_HDD, Touchscreen, IPS) disimpan sebagai bool,
+    # tetapi StandardScaler dan K-Means bekerja pada angka: ubah ke 0.0/1.0
+    # hanya di titik ini, bukan di berkas data.
+    df = df.astype({c: float for c in df.select_dtypes(include='bool').columns})
     if 'laptop_ID' in df.columns:
         df = df.drop(columns=['laptop_ID'])
     return df[fitur] if fitur else df
