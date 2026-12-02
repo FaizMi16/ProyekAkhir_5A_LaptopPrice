@@ -3,7 +3,6 @@ import json, os
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
-from sklearn.compose import ColumnTransformer
 from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score
 from sklearn.preprocessing import StandardScaler
 
@@ -14,22 +13,13 @@ FOLDER_HASIL = 'data/hasil_varian'
 
 def muat_bersih(fitur=None):
     df = pd.read_csv(BERKAS_BERSIH)
-    df = df.select_dtypes(include=['number', 'bool'])
+    df = df.select_dtypes(include='number')
     if 'laptop_ID' in df.columns:
         df = df.drop(columns=['laptop_ID'])
     return df[fitur] if fitur else df
 
 def skalakan(df):
-    kolom_boolean = set(df.select_dtypes(include='bool').columns)
-    transformers = [
-        (
-            f'fitur_{i}',
-            'passthrough' if kolom in kolom_boolean else StandardScaler(),
-            [kolom],
-        )
-        for i, kolom in enumerate(df.columns)
-    ]
-    sc = ColumnTransformer(transformers, remainder='drop')
+    sc = StandardScaler()
     return sc.fit_transform(df), sc
 
 def jalankan_k(X_scaled, rentang=RENTANG_K):
