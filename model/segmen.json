@@ -1,7 +1,18 @@
 {
-    "0": "Mainstream / Profesional",
-    "1": "Budget / Pelajar",
-    "2": "Mainstream / Profesional",
-    "3": "Budget / Pelajar",
-    "4": "Budget / Pelajar"
+  "k": 5,
+  "silhouette": 0.3161,
+  "nama_segmen": {
+    "0": "Budget / Pelajar",
+    "1": "Mainstream / Kantoran",
+    "2": "Ultrabook / Tipis Ringan",
+    "3": "Gaming / High-End",
+    "4": "Workstation / Profesional"
+  },
+  "tindakan_disarankan": {
+    "0": "Tawarkan paket subsidi atau cicilan ringan untuk mahasiswa.",
+    "1": "Bundling dengan software produktivitas perkantoran.",
+    "2": "Tonjolkan aspek portabilitas dan desain di iklan.",
+    "3": "Targetkan komunitas gamer dan e-sports.",
+    "4": "Tawarkan garansi panjang dan layanan purna jual B2B."
+  }
 }
